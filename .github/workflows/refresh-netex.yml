@@ -32,5 +32,5 @@ jobs:
       - name: Fetch NeTEx XML and upload stations-facilities.parquet
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID || 'bliablblaua/db-fasta-data' }}
         run: uv run --locked --no-sync db-fasta-data metadata --upload
