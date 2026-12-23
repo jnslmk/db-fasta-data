@@ -1,0 +1,56 @@
+name: Compact Monthly Facility Status Parquet
+
+on:
+  schedule:
+    # Daily at 05:17 UTC to refresh the current month (and finalize previous month on day 1-2)
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Target month in YYYY-MM format (leave empty for current UTC month)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compact-monthly
+  cancel-in-progress: false
+
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --no-dev
+
+      - name: Compact monthly Parquet
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+          INPUT_MONTH: ${{ inputs.month }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_MONTH" ]; then
+            uv run --locked --no-sync db-fasta-data compact --month "$INPUT_MONTH" --from-hf --upload
+          else
+            CURRENT_MONTH=$(date -u +%Y-%m)
+            uv run --locked --no-sync db-fasta-data compact --month "$CURRENT_MONTH" --from-hf --upload
+            DAY_OF_MONTH=$(date -u +%d)
+            if [ "$DAY_OF_MONTH" = "01" ] || [ "$DAY_OF_MONTH" = "02" ]; then
+              PREV_MONTH=$(date -u -d "yesterday" +%Y-%m)
+              if [ "$PREV_MONTH" != "$CURRENT_MONTH" ]; then
+                uv run --locked --no-sync db-fasta-data compact --month "$PREV_MONTH" --from-hf --upload
+              fi
+            fi
+          fi

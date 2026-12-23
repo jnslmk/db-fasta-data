@@ -1,0 +1,36 @@
+name: Refresh NeTEx Station & Facility Metadata
+
+on:
+  schedule:
+    # Daily at 04:23 UTC (OpenStation NeTEx typically publishes around 02:20 UTC)
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-netex
+  cancel-in-progress: false
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --no-dev
+
+      - name: Fetch NeTEx XML and upload stations-facilities.parquet
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+        run: uv run --locked --no-sync db-fasta-data metadata --upload

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Siri xmlns="http://www.siri.org.uk/siri" xmlns:ns2="http://www.ifopt.org.uk/acsb" xmlns:ns3="http://www.ifopt.org.uk/ifopt" version="siri:2.2">
+    <ServiceDelivery>
+        <ResponseTimestamp>2026-12-23T19:12:06Z</ResponseTimestamp>
+        <ProducerRef>dbinfrago</ProducerRef>
+        <FacilityMonitoringDelivery version="epiprt:2.1">
+            <ResponseTimestamp>2026-12-23T19:12:06Z</ResponseTimestamp>
+            <FacilityCondition>
+                <FacilityRef>diid:02aeed9c-f8a3-1fd0-b5e1-9b37c57ec000</FacilityRef>
+                <FacilityStatus>
+                    <Status>available</Status>
+                    <Description xml:lang="en">available</Description>
+                </FacilityStatus>
+            </FacilityCondition>
+            <FacilityCondition>
+                <FacilityRef>diid:02b2be0f-c1da-1eef-a490-b3fde7d2d7ae</FacilityRef>
+                <FacilityStatus>
+                    <Status>notAvailable</Status>
+                    <Description xml:lang="en">under construction</Description>
+                </FacilityStatus>
+                <ValidityPeriod>
+                    <StartTime>2026-12-20T06:00:00Z</StartTime>
+                    <EndTime>2026-12-30T18:00:00Z</EndTime>
+                </ValidityPeriod>
+            </FacilityCondition>
+            <FacilityCondition>
+                <FacilityRef>diid:02b2be0f-c1da-1eef-a490-d36ed274d7ae</FacilityRef>
+                <FacilityStatus>
+                    <Status>unknown</Status>
+                    <Description xml:lang="en">not monitored</Description>
+                </FacilityStatus>
+            </FacilityCondition>
+        </FacilityMonitoringDelivery>
+    </ServiceDelivery>
+</Siri>

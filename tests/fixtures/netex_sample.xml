@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:ns2="http://www.opengis.net/gml/3.2" xmlns:ns3="http://www.siri.org.uk/siri" version="1797987650">
+    <PublicationTimestamp>2026-12-23T02:19:33.349Z</PublicationTimestamp>
+    <ParticipantRef>DB</ParticipantRef>
+    <dataObjects>
+        <CompositeFrame version="1797987650" id="epd:de:DB:CompositeFrame:EU_PI_STOP_OFFER:DB:test">
+            <frames>
+                <SiteFrame version="1797987650" id="epd:de:DB:SiteFrame:test">
+                    <stopPlaces>
+                        <StopPlace version="1795914026" id="dhid:de:16070:8010007:EdB">
+                            <keyList>
+                                <KeyValue>
+                                    <Key>EVA</Key>
+                                    <Value>8010007</Value>
+                                </KeyValue>
+                                <KeyValue>
+                                    <Key>RIL</Key>
+                                    <Value>UA</Value>
+                                </KeyValue>
+                                <KeyValue>
+                                    <Key>FEDERAL_STATE</Key>
+                                    <Value>DE-TH</Value>
+                                </KeyValue>
+                                <KeyValue>
+                                    <Key>DBINFRAGO_STATION_CATEGORY</Key>
+                                    <Value>4</Value>
+                                </KeyValue>
+                            </keyList>
+                            <Name lang="de">Arnstadt Hbf<Text lang="de">Arnstadt Hbf</Text></Name>
+                            <PrivateCode>180</PrivateCode>
+                            <PostalAddress version="1795914026" id="dbinfrago:addr-1">
+                                <Street lang="de">Am Bahnhof 1</Street>
+                                <Town lang="de">Arnstadt</Town>
+                                <PostCode>99310</PostCode>
+                                <Province lang="de">Thüringen</Province>
+                            </PostalAddress>
+                            <placeEquipments>
+                                <LiftEquipment version="1795914026" id="diid:02aeed9c-f8a3-1fd0-b5e1-9b37c57ec000">
+                                    <Name lang="de">zu Gleis 2/3</Name>
+                                    <PrivateCode>10971135</PrivateCode>
+                                    <infoLinks>
+                                        <InfoLink>https://www.bahnhof.de/id/180/aufzuege</InfoLink>
+                                    </infoLinks>
+                                    <DirectionOfUse>both</DirectionOfUse>
+                                    <WheelchairPassable>true</WheelchairPassable>
+                                </LiftEquipment>
+                                <EscalatorEquipment version="1781171520" id="diid:02b2be0f-c1da-1eef-a490-b3fde7d2d7ae">
+                                    <Name lang="de">von 1.UG zu Gleis 3/4</Name>
+                                    <PrivateCode>10451591</PrivateCode>
+                                </EscalatorEquipment>
+                            </placeEquipments>
+                            <quays>
+                                <Quay version="1" id="dhid:de:16070:8010007:1:1">
+                                    <equipmentPlaces>
+                                        <EquipmentPlace version="1" id="diid:ep-1">
+                                            <Centroid>
+                                                <Location>
+                                                    <Longitude>10.94805927</Longitude>
+                                                    <Latitude>50.84196822</Latitude>
+                                                </Location>
+                                            </Centroid>
+                                            <placeEquipments>
+                                                <LiftEquipmentRef ref="diid:02aeed9c-f8a3-1fd0-b5e1-9b37c57ec000"/>
+                                            </placeEquipments>
+                                        </EquipmentPlace>
+                                    </equipmentPlaces>
+                                </Quay>
+                            </quays>
+                        </StopPlace>
+                        <StopPlace version="1781192160" id="dhid:de:10041:8000323:EdB">
+                            <keyList>
+                                <KeyValue>
+                                    <Key>EVA</Key>
+                                    <Value>8000323</Value>
+                                </KeyValue>
+                            </keyList>
+                            <Name lang="de">Saarbrücken Hbf</Name>
+                            <PrivateCode>5432</PrivateCode>
+                            <Centroid>
+                                <Location>
+                                    <Longitude>6.9909</Longitude>
+                                    <Latitude>49.2411</Latitude>
+                                </Location>
+                            </Centroid>
+                            <placeEquipments>
+                                <TravelatorEquipment version="1781192160" id="diid:02b2be0f-c1da-1eef-a490-d36ed274d7ae">
+                                    <Name lang="de">Fahrsteig Gl. 5-12 aufwärts</Name>
+                                    <PrivateCode>10055219</PrivateCode>
+                                </TravelatorEquipment>
+                            </placeEquipments>
+                        </StopPlace>
+                    </stopPlaces>
+                </SiteFrame>
+            </frames>
+        </CompositeFrame>
+    </dataObjects>
+</PublicationDelivery>

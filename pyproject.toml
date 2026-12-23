@@ -1,0 +1,70 @@
+[project]
+name = "db-fasta-data"
+version = "0.1.0"
+description = "Archiver for Deutsche Bahn OpenStation (FaSta) elevator and escalator status into ZSTD Parquet datasets on HuggingFace Hub."
+readme = "README.md"
+license = "CC0-1.0"
+authors = [
+    { name = "jnslmk-t3-agent[bot]", email = "358047574+jnslmk-t3-agent[bot]@users.noreply.github.com" },
+]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.29.0",
+    "huggingface-hub>=2.8.0",
+    "lxml>=6.2.1",
+    "pyarrow>=27.0.0",
+]
+
+[project.scripts]
+db-fasta-data = "db_fasta_data.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    { include-group = "lint" },
+    { include-group = "test" },
+]
+lint = [
+    "lxml-stubs>=0.5.1",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+test = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.ruff]
+target-version = "py311"
+preview = false
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",  # Formatter owns trailing commas
+    "CPY001",  # Per-file copyright notices are not required
+    "ISC001",  # Avoid formatter/string-concatenation conflict
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101",    # Allow assert in tests
+    "PLR2004", # Allow magic values in test assertions
+    "ANN",     # Don't require full annotations on every test helper
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+addopts = ["--cov=db_fasta_data", "--cov-report=term-missing", "--cov-fail-under=80"]
+testpaths = ["tests"]
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.ty.environment]
+python-version = "3.11"
